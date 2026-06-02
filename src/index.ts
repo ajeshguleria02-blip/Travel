@@ -19,8 +19,11 @@ connectDB();
 
 app.use(
   cors({
-    origin: "http://localhost:3000",
-    credentials: true, // if using cookies/sessions
+    origin: [
+      "http://localhost:3000",
+      "https://travel-livid-eight-19.vercel.app", // production frontend
+    ],
+    credentials: true,
   })
 );
 
@@ -52,8 +55,14 @@ app.use((_req: Request, res: Response) => {
   });
 });
 
-// ─── Start Server ─────────────────────────────────────────────────────────────
-app.listen(PORT, () => {
-  console.log(`[server]: Running at http://localhost:${PORT}`);
-  console.log(`[server]: Auth API ready at http://localhost:${PORT}/api/auth`);
-});
+// ─── Start Server (local dev only) ──────────────────────────────────────────
+// Vercel uses the exported app directly as a serverless function.
+// app.listen is only used when running locally.
+if (process.env.NODE_ENV !== 'production') {
+  app.listen(PORT, () => {
+    console.log(`[server]: Running at http://localhost:${PORT}`);
+    console.log(`[server]: Auth API ready at http://localhost:${PORT}/api/auth`);
+  });
+}
+
+export default app;
