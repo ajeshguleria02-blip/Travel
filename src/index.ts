@@ -20,7 +20,7 @@ app.use(
   cors({
     origin: [
       "http://localhost:3000",
-      "https://travel-guide-iota-ten.vercel.app", // no trailing slash!
+      "https://travel-guide-iota-ten.vercel.app",
     ],
     credentials: true,
   })

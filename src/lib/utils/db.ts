@@ -14,12 +14,9 @@ export async function connectDB(): Promise<void> {
         console.log("✅ MongoDB connected");
     } catch (error) {
         console.error("❌ MongoDB connection failed:", error);
-        throw error; // Don't use process.exit(1) — it kills serverless functions!
+        throw error;
     }
 }
-
-// Helper to get a collection from your database
-// e.g. getCollection("users")
 export const getCollection = (name: string) =>
     client.db("travel_app").collection(name);
 
