@@ -10,12 +10,11 @@ const client = new MongoClient(uri);
 export async function connectDB(): Promise<void> {
     try {
         await client.connect();
-        await client.db("admin").command({ ping: 1 });
         await mongoose.connect(uri!, { dbName: 'travel_app' });
         console.log("✅ MongoDB connected");
     } catch (error) {
         console.error("❌ MongoDB connection failed:", error);
-        process.exit(1);
+        throw error; // Don't use process.exit(1) — it kills serverless functions!
     }
 }
 

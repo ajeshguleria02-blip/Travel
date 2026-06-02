@@ -21,6 +21,7 @@ export const auth = betterAuth({
     trustedOrigins: [
         "http://localhost:3000",
         "http://localhost:5173",
+        "https://travel-guide-iota-ten.vercel.app", // production frontend
     ],
 });
 

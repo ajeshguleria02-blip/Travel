@@ -19,8 +19,8 @@ connectDB();
 app.use(
   cors({
     origin: [
-
-      "https://travel-guide-iota-ten.vercel.app/",
+      "http://localhost:3000",
+      "https://travel-guide-iota-ten.vercel.app", // no trailing slash!
     ],
     credentials: true,
   })
